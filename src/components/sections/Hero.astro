@@ -1,0 +1,133 @@
+---
+/**
+ * HERO — layout and presentation only.
+ *
+ * All copy comes from `hero` in `src/data/page-config.ts`. Rewrite the markup
+ * and Tailwind classes below freely to hit a new design; just keep reading the
+ * strings from the config rather than hard-coding them.
+ */
+import Container from '@/components/base/Container.astro';
+import Button from '@/components/base/Button.astro';
+import { hero, logos } from '@/data/page-config';
+---
+
+<section id="hero" class="relative overflow-hidden pt-header">
+  <!-- Ambient background layers -->
+  <div class="glow-brand pointer-events-none absolute inset-x-0 top-0 h-[46rem]" aria-hidden="true"></div>
+  <div class="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[46rem] opacity-60" aria-hidden="true"></div>
+
+  <Container class="relative pt-16 pb-20 sm:pt-24 lg:pt-28 lg:pb-28">
+    <div class="mx-auto max-w-3xl text-center">
+      <a
+        href={hero.announcement.href}
+        data-reveal
+        class="group inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 py-1.5 pr-3 pl-1.5 text-sm text-muted backdrop-blur transition hover:border-border-strong hover:text-text"
+      >
+        <span class="rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-on-brand">New</span>
+        <span>{hero.announcement.label}</span>
+        <svg viewBox="0 0 16 16" class="size-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3l5 5-5 5" />
+        </svg>
+      </a>
+
+      <h1
+        data-reveal
+        style="--reveal-delay: 80ms"
+        class="mt-7 text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl lg:text-7xl"
+      >
+        {hero.headline}
+        <span class="text-gradient block">{hero.headlineAccent}</span>
+      </h1>
+
+      <p
+        data-reveal
+        style="--reveal-delay: 160ms"
+        class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl"
+      >
+        {hero.subheadline}
+      </p>
+
+      <div
+        data-reveal
+        style="--reveal-delay: 240ms"
+        class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+      >
+        <Button href={hero.primaryCta.href} variant="primary" size="lg" class="w-full sm:w-auto">
+          {hero.primaryCta.label}
+        </Button>
+        <Button href={hero.secondaryCta.href} variant="secondary" size="lg" class="w-full sm:w-auto">
+          {hero.secondaryCta.label}
+        </Button>
+      </div>
+
+      <p data-reveal style="--reveal-delay: 300ms" class="mt-5 text-sm text-subtle">{hero.note}</p>
+    </div>
+
+    <!-- Product preview -->
+    <div data-reveal style="--reveal-delay: 360ms" class="relative mx-auto mt-16 max-w-5xl lg:mt-20">
+      <div
+        class="absolute -inset-x-8 -top-8 bottom-0 rounded-[2.5rem] bg-brand/10 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+
+      <figure class="relative overflow-hidden rounded-panel border border-border bg-surface shadow-lift">
+        <!-- Window chrome -->
+        <div class="flex items-center gap-2 border-b border-border bg-surface-2/60 px-4 py-3">
+          <span class="size-2.5 rounded-full bg-danger/70"></span>
+          <span class="size-2.5 rounded-full bg-warning/70"></span>
+          <span class="size-2.5 rounded-full bg-success/70"></span>
+          <span class="ml-3 truncate rounded-md bg-bg/60 px-3 py-1 text-xs text-subtle">
+            app.example.com/dashboard
+          </span>
+        </div>
+
+        <img
+          src={hero.media.src}
+          alt={hero.media.alt}
+          width="1200"
+          height="720"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="block w-full"
+        />
+      </figure>
+    </div>
+
+    <!-- Stats -->
+    <dl
+      data-reveal
+      style="--reveal-delay: 120ms"
+      class="mx-auto mt-16 grid max-w-4xl grid-cols-1 gap-8 border-y border-border py-10 sm:grid-cols-3 sm:gap-6"
+    >
+      {
+        hero.stats.map((stat) => (
+          <div class="text-center">
+            <dt class="sr-only">{stat.label}</dt>
+            <dd>
+              <span class="block font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+                {stat.value}
+              </span>
+              <span class="mt-2 block text-sm text-muted">{stat.label}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <!-- Logo strip -->
+    <div data-reveal class="mt-14 text-center">
+      <p class="text-xs font-semibold tracking-[0.18em] text-subtle uppercase">{logos.label}</p>
+      <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+        {
+          logos.names.map((name) => (
+            <li class="font-display text-lg font-semibold tracking-tight text-subtle transition-colors hover:text-muted sm:text-xl">
+              {name}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Container>
+</section>

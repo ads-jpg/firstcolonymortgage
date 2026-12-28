@@ -1,0 +1,27 @@
+---
+/**
+ * PAGE WRAPPER
+ *
+ * This file exists to declare section ORDER and nothing else. To add, remove
+ * or reorder a section, edit the list below and create the matching component
+ * in `src/components/sections/`.
+ *
+ * Keep markup out of this file — each section owns its own layout.
+ */
+import Layout from '@/layouts/Layout.astro';
+import Hero from '@/components/sections/Hero.astro';
+import Features from '@/components/sections/Features.astro';
+import Pricing from '@/components/sections/Pricing.astro';
+import Testimonials from '@/components/sections/Testimonials.astro';
+import LeadForm from '@/components/sections/LeadForm.astro';
+import CTA from '@/components/sections/CTA.astro';
+---
+
+<Layout>
+  <Hero />
+  <Features />
+  <Pricing />
+  <Testimonials />
+  <LeadForm />
+  <CTA />
+</Layout>

@@ -1,0 +1,20 @@
+/**
+ * Cloudflare Workers deployment config.
+ *
+ *   npm run build   Astro + the Cloudflare adapter emit ./dist
+ *   npm run deploy  Builds, then uploads with Wrangler
+ *
+ * The Astro adapter injects the worker entrypoint (`main`), the static asset
+ * binding, and the image/session bindings it needs, so they are deliberately
+ * absent here. Add your own bindings (KV, D1, R2, queues) below and run
+ * `npm run cf-typegen` to type `Astro.locals.runtime.env`.
+ */
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "landing-page-template",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "landing-page-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro + Tailwind landing page template targeting Cloudflare Workers.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "deploy": "astro build && wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "astro": "astro",
+    "doctor": "node --version && npm --version && npm ls wrangler miniflare @cloudflare/vite-plugin astro"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "14.4.2",
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.4.1",
+    "tailwindcss": "4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3",
+    "wrangler": "4.152.0"
+  },
+  "engines": {
+    "node": ">=22.22.0",
+    "npm": ">=10"
+  },
+  "overrides": {
+    "@cloudflare/vite-plugin": "1.65.0",
+    "wrangler": "$wrangler"
+  }
+}

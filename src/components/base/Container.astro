@@ -1,0 +1,32 @@
+---
+/**
+ * Container — width + horizontal padding wrapper.
+ *
+ * Presentation primitive. It owns page gutters and max widths so sections do
+ * not each invent their own. Change the values here to re-flow every section
+ * at once.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Size = 'sm' | 'md' | 'lg' | 'full';
+
+interface Props extends HTMLAttributes<'div'> {
+  /** Element to render. Use `section`, `header`, `footer` for landmarks. */
+  as?: string;
+  size?: Size;
+  class?: string;
+}
+
+const { as: Tag = 'div', size = 'lg', class: className, ...rest } = Astro.props;
+
+const widths: Record<Size, string> = {
+  sm: 'max-w-3xl',
+  md: 'max-w-5xl',
+  lg: 'max-w-7xl',
+  full: 'max-w-none',
+};
+---
+
+<Tag class:list={['mx-auto w-full px-5 sm:px-8', widths[size], className]} {...rest}>
+  <slot />
+</Tag>

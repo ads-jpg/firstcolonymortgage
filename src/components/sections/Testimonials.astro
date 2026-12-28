@@ -1,0 +1,79 @@
+---
+/**
+ * TESTIMONIALS — layout and presentation only.
+ *
+ * Copy comes from `testimonials` in `src/data/page-config.ts`. Avatars are
+ * derived from the name here rather than stored in the config, so adding a
+ * quote never requires adding an image.
+ */
+import Container from '@/components/base/Container.astro';
+import Card from '@/components/base/Card.astro';
+import { testimonials } from '@/data/page-config';
+
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+---
+
+<section id="testimonials" class="relative scroll-mt-24 py-24 lg:py-32">
+  <Container>
+    <div class="mx-auto max-w-2xl text-center">
+      <p data-reveal class="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+        {testimonials.eyebrow}
+      </p>
+      <h2
+        data-reveal
+        style="--reveal-delay: 80ms"
+        class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
+      >
+        {testimonials.headline}
+      </h2>
+    </div>
+
+    <div class="mt-16 grid gap-5 lg:mt-20 lg:grid-cols-3">
+      {
+        testimonials.items.map((item, index) => (
+          <Card
+            as="figure"
+            interactive
+            class="flex h-full flex-col p-7 lg:p-8"
+            data-reveal
+            style={`--reveal-delay: ${index * 90}ms`}
+          >
+            <svg
+              viewBox="0 0 32 24"
+              class="size-7 text-brand/50"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M13 24V12.6C13 5.9 17 1.2 24 0l1.4 3.6c-3.9 1.2-5.9 3.6-6 7.2H13V24H13zm-13 0V12.6C0 5.9 4 1.2 11 0l1.4 3.6c-3.9 1.2-5.9 3.6-6 7.2H0V24h0z" />
+            </svg>
+
+            <blockquote class="mt-5 grow text-base leading-relaxed text-text">
+              {item.quote}
+            </blockquote>
+
+            <figcaption class="mt-7 flex items-center gap-3.5 border-t border-border pt-6">
+              <span
+                class="grid size-11 shrink-0 place-items-center rounded-full border border-brand/30 bg-brand-soft/50 font-display text-sm font-semibold text-accent"
+                aria-hidden="true"
+              >
+                {initialsOf(item.name)}
+              </span>
+              <span class="min-w-0">
+                <span class="block truncate text-sm font-semibold text-text">{item.name}</span>
+                <span class="block truncate text-sm text-subtle">
+                  {item.role}, {item.company}
+                </span>
+              </span>
+            </figcaption>
+          </Card>
+        ))
+      }
+    </div>
+  </Container>
+</section>
