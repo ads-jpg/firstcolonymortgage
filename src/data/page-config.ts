@@ -35,8 +35,8 @@ export interface FormField {
 
 export const site = {
   name: 'First Colony Mortgage',
-  phone: '801.226.7456',
-  phoneHref: 'tel:+18012267456',
+  phone: '385.438.4283',
+  phoneHref: 'tel:+13854384283',
   logo: { src: '/images/logo.png', alt: 'First Colony Mortgage' } satisfies Media,
   logoLight: { src: '/images/logo-white.webp', alt: 'First Colony Mortgage' } satisfies Media,
 } as const;
@@ -147,5 +147,5 @@ export const thankYou = {
 export const footer = {
   copyright: 'First Colony Mortgage. All rights reserved.',
   /** Licensing lines (NMLS ID, Equal Housing and so on), one string per line. */
-  disclosures: [] as string[],
+  disclosures: ['NMLS #3112', 'Licensed in all states except New York.'],
 };
