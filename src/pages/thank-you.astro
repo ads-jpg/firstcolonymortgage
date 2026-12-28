@@ -1,0 +1,9 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import ThankYou from '@/components/sections/ThankYou.astro';
+import { thankYou } from '@/data/page-config';
+---
+
+<Layout title={thankYou.pageTitle} noindex>
+  <ThankYou />
+</Layout>

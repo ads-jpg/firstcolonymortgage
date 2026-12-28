@@ -1,0 +1,20 @@
+---
+/** THANK YOU — layout only. Copy comes from `thankYou` in `src/data/page-config.ts`. */
+import Button from '@/components/base/Button.astro';
+import { site, thankYou } from '@/data/page-config';
+---
+
+<section
+  class="flex min-h-[80svh] items-center justify-center bg-cover bg-center px-6 pt-header text-center"
+  style={`background-image:url('${thankYou.background}')`}
+>
+  <div class="max-w-xl py-16">
+    <h1 class="text-5xl font-light text-headline uppercase sm:text-7xl">{thankYou.headline}</h1>
+    <p class="mt-6 text-lg text-muted">{thankYou.message}</p>
+    <p class="mt-4 text-lg text-muted">
+      {thankYou.callPrompt}{' '}
+      <a href={site.phoneHref} class="font-semibold text-brand hover:underline">{site.phone}</a>
+    </p>
+    <Button href={thankYou.homeLink.href} size="lg" class="mt-10">{thankYou.homeLink.label}</Button>
+  </div>
+</section>

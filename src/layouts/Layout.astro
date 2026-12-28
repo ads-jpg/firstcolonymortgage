@@ -13,8 +13,7 @@
  */
 import '@/styles/global.css';
 import Container from '@/components/base/Container.astro';
-import Button from '@/components/base/Button.astro';
-import { site, seo, nav, footer } from '@/data/page-config';
+import { site, seo, footer, quoteTab } from '@/data/page-config';
 import { googleTag } from '@/config/google-tag';
 
 interface Props {
@@ -22,6 +21,8 @@ interface Props {
   description?: string;
   ogImage?: string;
   noindex?: boolean;
+  /** Fixed "Request a quote" tab on the right edge. */
+  showQuoteTab?: boolean;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   description = seo.description,
   ogImage = seo.ogImage,
   noindex = false,
+  showQuoteTab = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
@@ -52,14 +54,14 @@ const ga4MeasurementId = googleTag.ga4MeasurementId.trim();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={canonical} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0a0c11" />
+    <meta name="theme-color" content="#0085c3" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -75,14 +77,13 @@ const ga4MeasurementId = googleTag.ga4MeasurementId.trim();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    {seo.twitterHandle && <meta name="twitter:creator" content={seo.twitterHandle} />}
 
     <!-- Fonts. Family names must match --font-sans / --font-display in global.css. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
     />
 
     <!-- Runs before first paint so reveal animations never hide content when
@@ -137,98 +138,27 @@ const ga4MeasurementId = googleTag.ga4MeasurementId.trim();
     </a>
 
     <!-- ================= HEADER ================= -->
-    <header
-      data-js="site-header"
-      class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300 ease-out-soft"
-    >
-      <Container class="flex h-header items-center justify-between gap-6">
-        <a
-          href="/"
-          class="flex items-center gap-2.5 text-base font-semibold tracking-tight text-text"
-        >
-          <span
-            class="grid size-8 place-items-center rounded-lg bg-brand text-on-brand shadow-[0_6px_18px_-6px_var(--color-brand)]"
-          >
-            <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
-              <path d="M12 1.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 11l7.1-2.4L12 1.5z" />
-            </svg>
-          </span>
-          <span class="font-display">{site.name}</span>
+    <header class="absolute inset-x-0 top-0 z-50 bg-surface/90">
+      <div class="flex h-header items-center justify-between gap-4 px-5 sm:px-8">
+        <a href="/">
+          <img src={site.logo.src} alt={site.logo.alt} width="1001" height="206" class="h-10 w-auto sm:h-14 lg:h-[4.5rem]" />
         </a>
-
-        <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
-          {
-            nav.links.map((link) => (
-              <a
-                href={link.href}
-                class="rounded-full px-3.5 py-2 text-sm text-muted transition hover:bg-surface hover:text-text"
-              >
-                {link.label}
-              </a>
-            ))
-          }
-        </nav>
-
-        <div class="hidden items-center gap-2 lg:flex">
-          <Button href={nav.signIn.href} variant="ghost" size="sm">{nav.signIn.label}</Button>
-          <Button href={nav.cta.href} variant="primary" size="sm">{nav.cta.label}</Button>
-        </div>
-
-        <button
-          type="button"
-          data-js="nav-toggle"
-          aria-controls="mobile-menu"
-          aria-expanded="false"
-          aria-label={nav.menuLabel}
-          class="grid size-10 place-items-center rounded-lg border border-border bg-surface/70 text-text backdrop-blur transition hover:bg-surface-2 lg:hidden"
-        >
-          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path data-js="nav-icon-open" d="M4 7h16M4 12h16M4 17h16" />
-            <path data-js="nav-icon-close" class="hidden" d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-      </Container>
-
-      <!--
-        Mobile menu: a full-height sheet hanging off the bottom of the header bar.
-
-        It is positioned `absolute` against the fixed header rather than `fixed`
-        against the viewport on purpose: the header applies `backdrop-blur` while
-        the menu is open, and a backdrop-filter makes an element the containing
-        block for its fixed-position descendants — a `fixed` sheet would collapse
-        to the height of the header bar.
-      -->
-      <div
-        id="mobile-menu"
-        data-js="nav-menu"
-        hidden
-        class="absolute inset-x-0 top-full h-[calc(100dvh-var(--spacing-header))] overflow-y-auto border-t border-border bg-bg lg:hidden"
-      >
-        <Container class="py-5">
-          <nav aria-label="Mobile" class="flex flex-col gap-1">
-            {
-              nav.links.map((link) => (
-                <a
-                  href={link.href}
-                  data-js="nav-link"
-                  class="rounded-lg px-3 py-3 text-base text-muted transition hover:bg-surface hover:text-text"
-                >
-                  {link.label}
-                </a>
-              ))
-            }
-          </nav>
-          <div class="mt-4 flex flex-col gap-2.5">
-            <Button href={nav.signIn.href} variant="secondary" size="md" class="w-full">
-              {nav.signIn.label}
-            </Button>
-            <Button href={nav.cta.href} variant="primary" size="md" class="w-full">
-              {nav.cta.label}
-            </Button>
-          </div>
-        </Container>
+        <a href={site.phoneHref} class="text-sm font-semibold whitespace-nowrap text-muted transition hover:text-brand sm:text-base">
+          {site.phone}
+        </a>
       </div>
     </header>
+
+    {
+      showQuoteTab && (
+        <a
+          href={quoteTab.href}
+          class="fixed top-1/2 right-0 z-40 -translate-y-1/2 bg-brand px-2.5 py-6 text-xs font-bold tracking-wider text-on-brand uppercase transition [writing-mode:vertical-rl] hover:bg-brand-hover sm:px-4 sm:py-10 sm:text-sm"
+        >
+          {quoteTab.label}
+        </a>
+      )
+    }
 
     <!-- ================= PAGE ================= -->
     <main id="main">
@@ -236,69 +166,12 @@ const ga4MeasurementId = googleTag.ga4MeasurementId.trim();
     </main>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="border-t border-border bg-surface/30">
-      <Container class="py-14 lg:py-16">
-        <div class="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] lg:gap-12">
-          <div class="max-w-sm">
-            <a href="/" class="flex items-center gap-2.5 text-base font-semibold text-text">
-              <span class="grid size-8 place-items-center rounded-lg bg-brand text-on-brand">
-                <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
-                  <path d="M12 1.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 11l7.1-2.4L12 1.5z" />
-                </svg>
-              </span>
-              <span class="font-display">{site.name}</span>
-            </a>
-            <p class="mt-4 text-sm leading-relaxed text-muted">{footer.description}</p>
-            <a
-              href={`mailto:${site.email}`}
-              class="mt-4 inline-block text-sm text-muted underline-offset-4 transition hover:text-text hover:underline"
-            >
-              {site.email}
-            </a>
-          </div>
-
-          {
-            footer.columns.map((column) => (
-              <div>
-                <h2 class="font-sans text-xs font-semibold tracking-[0.14em] text-subtle uppercase">
-                  {column.title}
-                </h2>
-                <ul class="mt-4 space-y-3">
-                  {column.links.map((link) => (
-                    <li>
-                      <a
-                        href={link.href}
-                        class="text-sm text-muted transition hover:text-text"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
-        </div>
-
-        <div
-          class="mt-12 flex flex-col-reverse items-start justify-between gap-6 border-t border-border pt-8 sm:flex-row sm:items-center"
-        >
-          <p class="text-sm text-subtle">&copy; {year} {footer.copyright}</p>
-          <ul class="flex items-center gap-2">
-            {
-              footer.social.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="rounded-full border border-border px-3.5 py-1.5 text-xs text-muted transition hover:border-border-strong hover:text-text"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+    <footer class="bg-navy text-on-brand">
+      <Container class="flex flex-col items-center gap-4 py-10 text-center">
+        <img src={site.logoLight.src} alt={site.logoLight.alt} width="1001" height="206" loading="lazy" class="h-12 w-auto" />
+        <a href={site.phoneHref} class="text-sm font-semibold hover:underline">{site.phone}</a>
+        {footer.disclosures.map((line) => <p class="max-w-3xl text-xs text-on-brand/75">{line}</p>)}
+        <p class="text-xs text-on-brand/75">&copy; {year} {footer.copyright}</p>
       </Container>
     </footer>
 
@@ -317,85 +190,6 @@ const ga4MeasurementId = googleTag.ga4MeasurementId.trim();
       // Wires every `form[data-js="lead-form"]` on the page, whichever section
       // rendered it.
       initLeadForms();
-
-      // 1. Header chrome + mobile navigation.
-      //
-      // Both share one piece of state: the header needs a solid background
-      // whenever the page is scrolled OR the mobile sheet is open, so they are
-      // driven from a single function instead of fighting over the same classes.
-      const header = document.querySelector<HTMLElement>('[data-js="site-header"]');
-      const toggle = document.querySelector<HTMLButtonElement>('[data-js="nav-toggle"]');
-      const menu = document.querySelector<HTMLElement>('[data-js="nav-menu"]');
-      const iconOpen = document.querySelector<SVGElement>('[data-js="nav-icon-open"]');
-      const iconClose = document.querySelector<SVGElement>('[data-js="nav-icon-close"]');
-
-      let menuOpen = false;
-
-      const syncHeader = () => {
-        if (!header) return;
-        const solid = menuOpen || window.scrollY > 8;
-        header.classList.toggle('border-border', solid);
-        header.classList.toggle('bg-bg/80', solid);
-        header.classList.toggle('backdrop-blur-xl', solid);
-      };
-
-      syncHeader();
-      window.addEventListener('scroll', syncHeader, { passive: true });
-
-      if (toggle && menu) {
-        const setMenu = (open: boolean) => {
-          menuOpen = open;
-          menu.hidden = !open;
-          toggle.setAttribute('aria-expanded', String(open));
-          iconOpen?.classList.toggle('hidden', open);
-          iconClose?.classList.toggle('hidden', !open);
-          // Stop the page behind the sheet from scrolling.
-          document.body.classList.toggle('overflow-hidden', open);
-          syncHeader();
-        };
-
-        toggle.addEventListener('click', () => setMenu(!menuOpen));
-
-        menu.querySelectorAll('[data-js="nav-link"]').forEach((link) => {
-          link.addEventListener('click', () => setMenu(false));
-        });
-
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && menuOpen) {
-            setMenu(false);
-            toggle.focus();
-          }
-        });
-
-        // Reset when the layout crosses back to the desktop breakpoint.
-        window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
-          if (event.matches) setMenu(false);
-        });
-      }
-
-      // 2. Reveal elements as they enter the viewport.
-      const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
-
-      if (revealTargets.length > 0) {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-          revealTargets.forEach((el) => el.classList.add('is-revealed'));
-        } else {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-revealed');
-                observer.unobserve(entry.target);
-              });
-            },
-            { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
-          );
-
-          revealTargets.forEach((el) => observer.observe(el));
-        }
-      }
     </script>
   </body>
 </html>

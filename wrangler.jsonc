@@ -11,7 +11,7 @@
  */
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "landing-page-template",
+  "name": "firstcolonymortgage",
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {

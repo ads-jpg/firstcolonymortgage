@@ -1,0 +1,9 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import LeadForm from '@/components/sections/LeadForm.astro';
+import { leadForm } from '@/data/page-config';
+---
+
+<Layout title={leadForm.pageTitle}>
+  <LeadForm />
+</Layout>

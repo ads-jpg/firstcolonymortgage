@@ -25,48 +25,44 @@
    -------------------------------------------------------------------------- */
 @theme {
   /* Surfaces ------------------------------------------------------------- */
-  --color-bg: oklch(0.15 0.017 267);
-  --color-surface: oklch(0.19 0.019 267);
-  --color-surface-2: oklch(0.235 0.021 267);
-  --color-border: oklch(0.3 0.022 267);
-  --color-border-strong: oklch(0.4 0.028 267);
+  --color-bg: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-border: #d5d9dc;
 
   /* Text ----------------------------------------------------------------- */
-  --color-text: oklch(0.97 0.004 267);
-  --color-muted: oklch(0.73 0.015 267);
-  --color-subtle: oklch(0.58 0.016 267);
+  --color-text: #24333d;
+  --color-muted: #55636d;
+  --color-subtle: #6b7780;
+  --color-headline: #858585;
 
-  /* Brand ---------------------------------------------------------------- */
-  --color-brand: oklch(0.62 0.21 274);
-  --color-brand-hover: oklch(0.68 0.2 274);
-  --color-brand-soft: oklch(0.32 0.095 274);
-  --color-on-brand: oklch(0.99 0 0);
-  --color-accent: oklch(0.83 0.14 192);
+  /* Brand (sampled from the First Colony logo) --------------------------- */
+  --color-brand: #0085c3;
+  --color-brand-hover: #006fa3;
+  --color-navy: #00334b;
+  --color-on-brand: #ffffff;
 
   /* Status --------------------------------------------------------------- */
-  --color-success: oklch(0.78 0.16 155);
-  --color-warning: oklch(0.82 0.15 85);
-  --color-danger: oklch(0.66 0.2 25);
+  --color-success: #1e7f4f;
+  --color-danger: #b42318;
 
   /* Typography ----------------------------------------------------------- */
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
-
-  /* Radii ---------------------------------------------------------------- */
-  --radius-card: 1rem;
-  --radius-panel: 1.5rem;
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
 
   /* Elevation ------------------------------------------------------------ */
-  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.4), 0 12px 32px -12px oklch(0 0 0 / 0.6);
-  --shadow-lift: 0 2px 4px oklch(0 0 0 / 0.4), 0 24px 56px -20px oklch(0 0 0 / 0.75);
-  --shadow-glow: 0 0 0 1px var(--color-brand-soft), 0 24px 64px -24px var(--color-brand);
+  --shadow-lift: 0 2px 4px rgb(0 51 75 / 0.08), 0 24px 56px -20px rgb(0 51 75 / 0.35);
 
   /* Motion --------------------------------------------------------------- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout --------------------------------------------------------------- */
-  --spacing-header: 4.5rem;
+  --spacing-header: 5rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --spacing-header: 7rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -74,7 +70,7 @@
    -------------------------------------------------------------------------- */
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
     /* Keeps anchored sections clear of the sticky header. */
     scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
@@ -88,7 +84,6 @@
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -113,7 +108,7 @@
 
   /* One consistent, always-visible keyboard focus ring. */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-navy);
     outline-offset: 2px;
     border-radius: 0.25rem;
   }
@@ -123,77 +118,9 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   GLOBAL PRIMITIVES
-   Small, reusable pieces that more than one section needs. Anything used by a
-   single section should be a Tailwind class in that section instead.
-   -------------------------------------------------------------------------- */
-
-/* Reveal-on-scroll. The `js` class is set by an inline script in Layout.astro,
-   so content stays visible when JavaScript is unavailable. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(1.25rem);
-  transition:
-    opacity 0.7s var(--ease-out-soft),
-    transform 0.7s var(--ease-out-soft);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-
-.js [data-reveal].is-revealed {
-  opacity: 1;
-  transform: none;
-}
-
-/* Ambient radial glow used behind hero / CTA sections. */
-@utility glow-brand {
-  background-image: radial-gradient(
-    ellipse 60% 55% at 50% 0%,
-    var(--color-brand-soft) 0%,
-    transparent 70%
-  );
-}
-
-@utility glow-accent {
-  background-image: radial-gradient(
-    ellipse 50% 50% at 50% 100%,
-    color-mix(in oklab, var(--color-accent) 18%, transparent) 0%,
-    transparent 70%
-  );
-}
-
-/* Faint blueprint grid, masked so it fades out toward the edges. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
-}
-
-/* Gradient text for a headline accent word. */
-@utility text-gradient {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-text) 0%,
-    var(--color-text) 25%,
-    var(--color-brand) 60%,
-    var(--color-accent) 100%
-  );
-  background-clip: text;
-  color: transparent;
-}
-
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
-  }
-
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   *,

@@ -102,7 +102,7 @@ anywhere**. See `CLAUDE.md` for the full contract.
 ```
 src/
 ├── components/
-│   ├── base/          Button, Card, Container — shared UI primitives
+│   ├── base/          Button, Container — shared UI primitives
 │   └── sections/      Hero, Features, Pricing, Testimonials, LeadForm, CTA
 ├── data/
 │   └── page-config.ts All page copy
@@ -189,7 +189,7 @@ release sometimes needs a newer Node.
 
 ## Replacing the placeholder assets
 
-- `public/favicon.svg` — site icon
+- `public/favicon.png` — site icon
 - `public/images/og-image.svg` — source for the social share card; re-export to
   `og-image.png` at 1200×630 after editing, since most social networks do not render SVG
 - `public/images/product-preview.svg` — the hero screenshot mock
