@@ -172,6 +172,9 @@ const ga4MeasurementId = googleTag.ga4MeasurementId.trim();
         <a href={site.phoneHref} class="text-sm font-semibold hover:underline">{site.phone}</a>
         {footer.disclosures.map((line) => <p class="max-w-3xl text-xs text-on-brand/75">{line}</p>)}
         <p class="text-xs text-on-brand/75">&copy; {year} {footer.copyright}</p>
+        <p class='text-xs text-on-brand/75'>
+          <a href='javascript:void(0)' onclick='revisitCkyConsent()' class='underline underline-offset-4'>Do Not Sell or Share My Personal Information</a>
+        </p>
       </Container>
     </footer>
 
